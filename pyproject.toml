@@ -1,0 +1,18 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sonolingua"
+version = "0.1.0"
+description = "把统一声学编码器接入大语言模型的声学理解框架：场景理解、检索与描述生成"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [{ name = "Lucy Liang" }]
+dependencies = [
+    "numpy>=1.23",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["sonolingua"]
