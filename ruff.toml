@@ -1,0 +1,17 @@
+line-length = 100
+target-version = "py39"
+extend-exclude = ["build", "dist", ".venv"]
+
+[lint]
+select = ["E", "F", "I", "UP", "B", "W", "C4", "SIM"]
+ignore = [
+    "E501",   # line length handled by formatter
+    "B905",   # zip strict= not available on 3.9
+]
+
+[lint.isort]
+known-first-party = ["sonolingua"]
+
+[lint.per-file-ignores]
+"tests/*" = ["B011"]
+"examples/*" = ["E402"]
