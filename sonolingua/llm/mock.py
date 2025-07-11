@@ -9,14 +9,21 @@ a multi-gigabyte checkpoint.
 
 from __future__ import annotations
 
-from typing import Optional
-
 import numpy as np
 
 from sonolingua.llm.base import GenerationConfig
 
 _SUBJECTS = ["a dog", "an engine", "rain", "a crowd", "birds", "water", "a machine", "music"]
-_ACTIONS = ["barking", "humming", "falling", "murmuring", "chirping", "flowing", "rattling", "playing"]
+_ACTIONS = [
+    "barking",
+    "humming",
+    "falling",
+    "murmuring",
+    "chirping",
+    "flowing",
+    "rattling",
+    "playing",
+]
 _PLACES = ["nearby", "in the distance", "indoors", "outside", "on a street", "in a room"]
 
 
@@ -24,7 +31,7 @@ class MockLanguageModel:
     def __init__(self, vocab_bias: int = 0) -> None:
         self.vocab_bias = vocab_bias
 
-    def _seed_from_prefix(self, prefix: Optional[np.ndarray], config: GenerationConfig) -> int:
+    def _seed_from_prefix(self, prefix: np.ndarray | None, config: GenerationConfig) -> int:
         if prefix is None:
             return config.seed
         # Fold the prefix into a stable integer seed.
@@ -34,8 +41,8 @@ class MockLanguageModel:
     def generate(
         self,
         prompt: str,
-        prefix: Optional[np.ndarray] = None,
-        config: Optional[GenerationConfig] = None,
+        prefix: np.ndarray | None = None,
+        config: GenerationConfig | None = None,
     ) -> str:
         config = config or GenerationConfig()
         rng = np.random.default_rng(self._seed_from_prefix(prefix, config))
