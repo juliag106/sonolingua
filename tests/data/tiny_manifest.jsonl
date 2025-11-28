@@ -1,0 +1,3 @@
+{"audio_id": "clip_0001", "path": "audio/clip_0001.wav", "captions": ["a dog barks in the distance", "a dog is barking outside"], "labels": ["urban park"]}
+{"audio_id": "clip_0002", "path": "audio/clip_0002.wav", "captions": ["heavy rain falls on a roof"], "labels": ["street with traffic"]}
+{"audio_id": "clip_0003", "path": "audio/clip_0003.wav", "captions": ["a train passes through a station"], "labels": ["metro station"]}
