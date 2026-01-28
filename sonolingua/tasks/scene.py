@@ -12,7 +12,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from sonolingua.data.labels import DEFAULT_SCENES, label_prompts
-from sonolingua.text.hashing import HashingTextEncoder
+from sonolingua.text.hashing_encoder import HashingTextEncoder
 from sonolingua.utils.array import cosine_similarity, l2_normalize, softmax
 
 

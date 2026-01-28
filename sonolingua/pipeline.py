@@ -21,7 +21,7 @@ from sonolingua.llm.mock import MockLanguageModel
 from sonolingua.tasks.caption import CaptionGenerator
 from sonolingua.tasks.retrieval import AudioTextRetriever, RetrievalHit
 from sonolingua.tasks.scene import SceneScore, ZeroShotSceneTagger
-from sonolingua.text.hashing import HashingTextEncoder
+from sonolingua.text.hashing_encoder import HashingTextEncoder
 
 
 class SonoLingua:
