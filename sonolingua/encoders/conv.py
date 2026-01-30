@@ -35,13 +35,14 @@ class ConvEncoder(AcousticEncoder):
         self.kernel = rng.standard_normal((kernel_size, hidden_dim)) / np.sqrt(kernel_size)
         self.w_out = rng.standard_normal((hidden_dim, embed_dim)) / np.sqrt(hidden_dim)
         self.attention = rng.standard_normal(hidden_dim) / np.sqrt(hidden_dim)
+        self._pad = kernel_size // 2
 
     @property
     def embed_dim(self) -> int:
         return self._embed_dim
 
     def _temporal_conv(self, hidden: np.ndarray) -> np.ndarray:
-        pad = self.kernel_size // 2
+        pad = self._pad
         padded = np.pad(hidden, ((pad, pad), (0, 0)), mode="edge")
         out = np.zeros_like(hidden)
         for i in range(self.kernel_size):
