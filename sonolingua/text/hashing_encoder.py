@@ -3,7 +3,7 @@
 Real deployments would swap in a sentence-transformer; this encoder needs no
 downloads, is fully deterministic, and lands text in the same ``embed_dim``
 space as the acoustic encoder so the two can be compared with cosine similarity.
-The feature-hashing trick (signed, à la Weinberger et al. 2009) keeps
+The feature-hashing trick (signed, cf. Weinberger et al. 2009) keeps
 collisions unbiased.
 """
 
