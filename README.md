@@ -1,5 +1,9 @@
 # SonoLingua
 
+[![CI](https://github.com/juliag106/sonolingua/actions/workflows/ci.yml/badge.svg)](https://github.com/juliag106/sonolingua/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 **统一声学编码器 × 大语言模型**——用一套接口完成声学场景理解、音频-文本检索与描述生成。
 
 SonoLingua 把「声学前端 → 声学编码器 → 模态桥接 → 语言模型」这条链路封装成一个对象。
