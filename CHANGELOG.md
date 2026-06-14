@@ -2,6 +2,15 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)。
 
+## [0.3.0] - 2026-07
+
+### 新增
+- README 增加路线图（Roadmap），说明接入真实预训练编码器与 LLM 后端的计划。
+- 安全策略 `SECURITY.md` 与行为准则 `CODE_OF_CONDUCT.md`，完善社区治理文档。
+
+### 变更
+- 文档整体校订，统一术语与示例输出。
+
 ## [0.2.0] - 2026-07
 
 ### 新增
@@ -27,5 +36,6 @@
 - 数据：WAV 读写、jsonl manifest、场景标签体系。
 - 门面对象 `SonoLingua` 与命令行 `sonolingua`。
 
+[0.3.0]: https://github.com/juliag106/sonolingua/releases/tag/v0.3.0
 [0.2.0]: https://github.com/juliag106/sonolingua/releases/tag/v0.2.0
 [0.1.0]: https://github.com/juliag106/sonolingua/releases/tag/v0.1.0
