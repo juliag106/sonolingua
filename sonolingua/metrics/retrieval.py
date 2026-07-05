@@ -15,11 +15,14 @@ def _as_set(relevant) -> set:
 
 def recall_at_k(rankings: Sequence[Sequence], relevants: Sequence, k: int) -> float:
     """Fraction of queries whose top-``k`` contains a relevant item."""
+    if k < 1:
+        raise ValueError("k must be >= 1")
     if not rankings:
         return 0.0
     hits = 0
     for ranked, relevant in zip(rankings, relevants):
         rel = _as_set(relevant)
+        # Slicing already clamps k to the ranking length, so k > n is harmless.
         if any(item in rel for item in list(ranked)[:k]):
             hits += 1
     return hits / len(rankings)
