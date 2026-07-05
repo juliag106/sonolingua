@@ -14,15 +14,16 @@ def l2_normalize(x: Array, axis: int = -1, eps: float = 1e-8) -> Array:
     return x / np.maximum(norm, eps)
 
 
-def cosine_similarity(a: Array, b: Array) -> Array:
+def cosine_similarity(a: Array, b: Array, eps: float = 1e-8) -> Array:
     """Cosine similarity between rows of ``a`` and rows of ``b``.
 
     Accepts 1-D or 2-D inputs and always returns a 2-D ``[n_a, n_b]`` matrix.
+    Zero-norm rows are guarded so they yield 0 similarity instead of ``nan``.
     """
     a = np.atleast_2d(np.asarray(a, dtype=np.float64))
     b = np.atleast_2d(np.asarray(b, dtype=np.float64))
-    a_n = a / np.linalg.norm(a, axis=1, keepdims=True)
-    b_n = b / np.linalg.norm(b, axis=1, keepdims=True)
+    a_n = a / np.maximum(np.linalg.norm(a, axis=1, keepdims=True), eps)
+    b_n = b / np.maximum(np.linalg.norm(b, axis=1, keepdims=True), eps)
     return a_n @ b_n.T
 
 
