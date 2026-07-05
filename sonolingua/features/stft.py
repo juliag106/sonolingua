@@ -32,6 +32,10 @@ def frame_signal(
         signal = np.pad(signal, pad, mode=pad_mode)
     if len(signal) < frame_length:
         signal = np.pad(signal, (0, frame_length - len(signal)))
+    # Zero-pad a trailing partial frame so the final samples are not dropped.
+    remainder = (len(signal) - frame_length) % hop_length
+    if remainder:
+        signal = np.pad(signal, (0, hop_length - remainder))
     n_frames = 1 + (len(signal) - frame_length) // hop_length
     indices = np.arange(frame_length)[None, :] + hop_length * np.arange(n_frames)[:, None]
     return signal[indices]
