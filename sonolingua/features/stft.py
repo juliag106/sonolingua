@@ -6,9 +6,13 @@ same on any machine.
 
 from __future__ import annotations
 
+from typing import Literal
+
 import numpy as np
 
 from sonolingua.features.windows import get_window
+
+PadMode = Literal["reflect", "constant", "edge", "wrap"]
 
 
 def frame_signal(
@@ -17,7 +21,7 @@ def frame_signal(
     hop_length: int,
     *,
     center: bool = True,
-    pad_mode: str = "reflect",
+    pad_mode: PadMode = "reflect",
 ) -> np.ndarray:
     """Slice ``signal`` into overlapping frames ``[n_frames, frame_length]``."""
     signal = np.asarray(signal, dtype=np.float64)
