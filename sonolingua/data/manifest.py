@@ -8,9 +8,10 @@ and keeps the audio itself out of git.
 from __future__ import annotations
 
 import json
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Iterator, Union
+from typing import Union
 
 PathLike = Union[str, Path]
 
@@ -31,7 +32,7 @@ class ManifestEntry:
         }
 
     @classmethod
-    def from_dict(cls, raw: dict) -> "ManifestEntry":
+    def from_dict(cls, raw: dict) -> ManifestEntry:
         return cls(
             audio_id=str(raw["audio_id"]),
             path=str(raw["path"]),
@@ -51,7 +52,7 @@ class Manifest:
         return iter(self.entries)
 
     @classmethod
-    def load(cls, path: PathLike) -> "Manifest":
+    def load(cls, path: PathLike) -> Manifest:
         entries = []
         with open(path, encoding="utf-8") as fh:
             for line in fh:

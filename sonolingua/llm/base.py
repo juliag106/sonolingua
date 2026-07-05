@@ -9,7 +9,7 @@ backend can splice them into its input embeddings.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Optional, Protocol, runtime_checkable
+from typing import Protocol, runtime_checkable
 
 import numpy as np
 
@@ -27,8 +27,8 @@ class LanguageModel(Protocol):
     def generate(
         self,
         prompt: str,
-        prefix: Optional[np.ndarray] = None,
-        config: Optional[GenerationConfig] = None,
+        prefix: np.ndarray | None = None,
+        config: GenerationConfig | None = None,
     ) -> str:
         """Generate a continuation of ``prompt`` conditioned on ``prefix``."""
         ...
