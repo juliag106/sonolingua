@@ -2,6 +2,16 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)。
 
+## [0.2.0] - 2026-07
+
+### 新增
+- 配置预设 `SonoLinguaConfig.preset("speech" | "hifi")` 与 `from_yaml` / `from_dict` 加载。
+- 检索基准脚本 `benchmarks/retrieval_benchmark.py`。
+- 发布与 CodeQL 安全扫描工作流。
+
+### 修复
+- 修正 `.coveragerc` 的 INI 语法，覆盖率统计现在能正常读取配置。
+
 ## [0.1.0] - 2026-07
 
 首个公开版本。
@@ -17,4 +27,5 @@
 - 数据：WAV 读写、jsonl manifest、场景标签体系。
 - 门面对象 `SonoLingua` 与命令行 `sonolingua`。
 
+[0.2.0]: https://github.com/juliag106/sonolingua/releases/tag/v0.2.0
 [0.1.0]: https://github.com/juliag106/sonolingua/releases/tag/v0.1.0
