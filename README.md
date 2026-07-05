@@ -86,6 +86,18 @@ sonolingua scene   path/to/clip.wav --top-n 3
 - [设计笔记](docs/design-notes.md)
 - [API 参考](docs/api-reference.md)
 
+## 路线图
+
+当前版本用离线参考后端跑通了完整链路。后续计划：
+
+- [ ] 接入真实预训练声学编码器（PANN / BEATs / HTSAT）作为可选后端
+- [ ] 用 sentence-transformer 替换哈希词袋文本编码器
+- [ ] 提供 `transformers` 语言模型后端的开箱即用封装
+- [ ] 增加 AudioCaps / Clotho manifest 的下载与加载脚本
+- [ ] 对齐官方 `aac-metrics`，补充 SPICE / FENSE 等指标
+
+欢迎在 issue 里讨论优先级。
+
 ## 许可
 
 [MIT](LICENSE)
