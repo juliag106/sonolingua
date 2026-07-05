@@ -2,19 +2,26 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
+
 import numpy as np
 
 from sonolingua.utils.array import softmax
 
 
+def _reduce(frames: np.ndarray, fn: Callable[[np.ndarray], np.ndarray]) -> np.ndarray:
+    """Apply a reduction ``fn`` over the time axis of a ``[T, D]`` array."""
+    return fn(np.asarray(frames, dtype=np.float64))
+
+
 def mean_pool(frames: np.ndarray) -> np.ndarray:
     """Average over the time axis: ``[T, D] -> [D]``."""
-    return np.asarray(frames, dtype=np.float64).mean(axis=0)
+    return _reduce(frames, lambda f: f.mean(axis=0))
 
 
 def max_pool(frames: np.ndarray) -> np.ndarray:
     """Max over the time axis: ``[T, D] -> [D]``."""
-    return np.asarray(frames, dtype=np.float64).max(axis=0)
+    return _reduce(frames, lambda f: f.max(axis=0))
 
 
 def attentive_pool(frames: np.ndarray, query: np.ndarray) -> np.ndarray:
