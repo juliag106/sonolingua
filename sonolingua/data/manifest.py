@@ -44,12 +44,24 @@ class ManifestEntry:
 @dataclass
 class Manifest:
     entries: list[ManifestEntry] = field(default_factory=list)
+    base_dir: Path | None = None
 
     def __len__(self) -> int:
         return len(self.entries)
 
     def __iter__(self) -> Iterator[ManifestEntry]:
         return iter(self.entries)
+
+    def audio_path(self, entry: ManifestEntry) -> Path:
+        """Resolve an entry's audio path against the manifest's directory.
+
+        Relative paths in a manifest are interpreted relative to the manifest
+        file itself, so a corpus can be moved around as a unit.
+        """
+        p = Path(entry.path)
+        if p.is_absolute() or self.base_dir is None:
+            return p
+        return self.base_dir / p
 
     @classmethod
     def load(cls, path: PathLike) -> Manifest:
@@ -59,7 +71,7 @@ class Manifest:
                 line = line.strip()
                 if line:
                     entries.append(ManifestEntry.from_dict(json.loads(line)))
-        return cls(entries)
+        return cls(entries, base_dir=Path(path).resolve().parent)
 
     def save(self, path: PathLike) -> None:
         Path(path).parent.mkdir(parents=True, exist_ok=True)
