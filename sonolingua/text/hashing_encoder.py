@@ -27,7 +27,7 @@ class HashingTextEncoder:
         self.embed_dim = embed_dim
 
     def encode(self, text: str) -> np.ndarray:
-        vec = np.zeros(self.embed_dim)
+        vec = np.zeros(self.embed_dim, dtype=np.float64)
         for token in tokenize(text):
             h = _stable_hash(token)
             index = h % self.embed_dim

@@ -1,7 +1,7 @@
 import numpy as np
 
 from sonolingua.tasks.scene import ZeroShotSceneTagger
-from sonolingua.text.hashing import HashingTextEncoder
+from sonolingua.text.hashing_encoder import HashingTextEncoder
 
 
 def test_tag_probabilities_sum_to_one():

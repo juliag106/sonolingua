@@ -1,6 +1,6 @@
 import numpy as np
 
-from sonolingua.text.hashing import HashingTextEncoder
+from sonolingua.text.hashing_encoder import HashingTextEncoder
 
 
 def test_shape_and_norm():
