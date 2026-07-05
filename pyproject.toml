@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "sonolingua"
-version = "0.2.0"
+version = "0.3.0"
 description = "把统一声学编码器接入大语言模型的声学理解框架：场景理解、检索与描述生成"
 readme = "README.md"
 requires-python = ">=3.9"
