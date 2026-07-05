@@ -9,12 +9,14 @@ Subcommands:
 from __future__ import annotations
 
 import argparse
+import sys
 
 import numpy as np
 
 from sonolingua._version import __version__
 from sonolingua.config import SonoLinguaConfig
 from sonolingua.data.audio_io import read_wav
+from sonolingua.exceptions import AudioIOError
 from sonolingua.pipeline import SonoLingua
 
 
@@ -53,12 +55,22 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "caption":
         model = SonoLingua()
-        print(model.caption(_load_signal(args.audio), context=args.context))
+        try:
+            signal = _load_signal(args.audio)
+        except AudioIOError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 1
+        print(model.caption(signal, context=args.context))
         return 0
 
     if args.command == "scene":
         model = SonoLingua()
-        for score in model.tag_scene(_load_signal(args.audio), top_n=args.top_n):
+        try:
+            signal = _load_signal(args.audio)
+        except AudioIOError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 1
+        for score in model.tag_scene(signal, top_n=args.top_n):
             print(f"{score.probability:.3f}\t{score.label}")
         return 0
 
