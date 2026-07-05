@@ -32,8 +32,6 @@ def log_mel_spectrogram(
         config.f_min,
         config.f_max,
     )
-    # Apply the filterbank frame by frame (vectorised in a later pass).
-    mel = np.empty((spec.shape[0], fb.shape[0]))
-    for t in range(spec.shape[0]):
-        mel[t] = fb @ spec[t]
+    # Project all frames at once: [T, n_freqs] @ [n_freqs, n_mels] -> [T, n_mels].
+    mel = spec @ fb.T
     return np.log(mel + 1e-6)
